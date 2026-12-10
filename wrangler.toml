@@ -1,0 +1,19 @@
+name = "pyhost-ad"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# index.html lives in ./public and is served as a free static asset.
+# The Worker only runs for /api/* (saves your 100k/day free requests).
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pyhostwebad"
+database_id = "116264f2-7ec2-49fd-819d-22f35a2558d7"
+
+# Secrets (set with `wrangler secret put <NAME>`, never commit them):
+#   ADMIN_PASSWORD  — required, admin panel password
+#   BOT_TOKEN       — optional but recommended, enables Telegram initData verification
